@@ -6,9 +6,10 @@ A mobile app for tracking life totals and game/turn timers in Magic: The Gatheri
 iOS only. No backend or database — all state is local/in-memory.
 Solo developer project using React Native 0.84.1 with TypeScript.
 
-See `APP_PLAN.md` for full feature spec and screen flows.
-See `DESIGN.md` for visual design guide, color palette, and layout specs.
-See `.claude/screenshots/` for wireframe mockups and reference screenshots.
+See `spec/APP_PLAN.md` for full feature spec and screen flows.
+See `spec/DESIGN.md` for visual design guide, color palette, and layout specs.
+See `spec/layout_plan.spec.md` for detailed player layout specifications per player count.
+See `.claude/screenshots/layouts/` for layout wireframes and reference screenshots.
 
 ## Tech Stack
 

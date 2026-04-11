@@ -12,9 +12,9 @@ Home
  │    ├── Step 1: Player Count (1–6)
  │    ├── Step 2: Starting Life (20, 30, 40, Custom)
  │    ├── Step 3: Track Turns? (Yes / No)
- │    ├── Step 4: Who Goes First? (only if turns = Yes, pick player 1–N)
- │    └── Step 5: Confirmation (summary + Begin)
+ │    └── Step 4: Confirmation (summary + Begin)
  │         └── Gameplay Screen (no-timer or timer mode)
+ │              └── First Player Overlay (timer mode only — tap a square to pick who goes first)
  │              └── Pause Overlay (Resume, Restart, End Game, Quit to Home)
  │              └── End Game Stats (only if timer mode)
  └── Settings
@@ -33,27 +33,26 @@ Home
 A multi-step stepper. Each step is its own screen with a back button. Simple, clear headings — no flavor text.
 
 **Step 1 — Player Count**
+
 - Heading: "Players"
 - Grid of 6 selectable tiles: 1, 2, 3, 4, 5, 6
 - Tapping a tile advances to the next step
 
 **Step 2 — Starting Life**
+
 - Heading: "Life"
 - Three preset tiles: 20, 30, 40
 - One "Custom" option that reveals a numeric input
 - Tapping a preset advances; Custom requires confirming a value
 
 **Step 3 — Track Turns?**
+
 - Heading: "Time Turns?"
 - Two tiles: Yes, No
-- Tapping advances to next step
+- Tapping advances to confirmation
 
-**Step 4 — Who Goes First?** *(only shown if turns = Yes)*
-- Heading: "First Player"
-- Grid of player tiles (Player One through Player N)
-- Tapping a player selects them and advances
+**Step 4 — Confirmation**
 
-**Step 5 — Confirmation**
 - Summary showing: Players, Life, Timer (Yes/No)
 - Large "Begin" button
 - Back button to revisit previous steps
@@ -76,6 +75,10 @@ A multi-step stepper. Each step is its own screen with a back button. Simple, cl
 - **Concurrent taps:** Multiple players can tap +/- simultaneously without conflict
 - **Settings icon:** Tapping pauses the game and shows the pause overlay
 - **No settings icon cluttering the squares** — a single small icon at the center intersection of the grid
+
+### First Player Overlay (Timer Mode Only)
+
+When a timer-mode game begins, the game board loads showing the full player grid layout (so players can see where they're sitting). A semi-transparent overlay appears with the text "Tap who goes first". Players tap the square of whoever should start. The overlay dismisses and the timer begins for that player.
 
 ### Gameplay — Life Tracker with Turn Timer
 
@@ -134,27 +137,27 @@ All state is in-memory. No persistence, no backend.
 
 ```typescript
 type GameConfig = {
-  playerCount: number;       // 1–6
-  startingLife: number;      // 20, 30, 40, or custom
+  playerCount: number; // 1–6
+  startingLife: number; // 20, 30, 40, or custom
   trackTurns: boolean;
-  firstPlayer?: number;      // player index, only if trackTurns
+  firstPlayer?: number; // player index, only if trackTurns
 };
 
 type Player = {
-  name: string;              // "Player One", "Player Two", etc.
+  name: string; // "Player One", "Player Two", etc.
   life: number;
-  turnDurations: number[];   // milliseconds per completed turn (timer mode)
+  turnDurations: number[]; // milliseconds per completed turn (timer mode)
 };
 
 type GameState = {
   config: GameConfig;
   players: Player[];
   currentPlayerIndex: number;
-  gameTurn: number;          // increments after full rotation
-  gameStartTime: number;     // timestamp
-  totalPausedTime: number;   // accumulated paused milliseconds
+  gameTurn: number; // increments after full rotation
+  gameStartTime: number; // timestamp
+  totalPausedTime: number; // accumulated paused milliseconds
   isPaused: boolean;
-  currentTurnStart: number;  // timestamp for current player's turn
+  currentTurnStart: number; // timestamp for current player's turn
 };
 ```
 

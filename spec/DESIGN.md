@@ -12,24 +12,37 @@
 
 Minimal. Mostly grayscale with muted accent colors used sparingly.
 
+### Color Philosophy
+
+Use color only when it serves a functional purpose — player differentiation, status feedback, or guiding attention. Default UI is black, white, and gray.
+
+When color is needed, priority order:
+
+1. **Dark pastel blue** — primary accent for selections, active states
+2. **Muted brown** — secondary accent, warm highlights
+3. **Muted green** — tertiary accent, success/positive states
+
 ### Core Colors
 
-| Role | Hex | Usage |
-|------|-----|-------|
-| Background | `#FFFFFF` | Main app background |
-| Surface | `#F5F5F5` | Cards, input tiles, elevated areas |
-| Border | `#E0E0E0` | Dividers, grid lines, card borders |
-| Text (primary) | `#1A1A1A` | Headings, life totals, primary text |
-| Text (secondary) | `#888888` | Labels, subtitles, secondary info |
-| Accent | `#C4A35A` | Primary action buttons, selected states |
-| Danger | `#8B4A4A` | Destructive actions (quit, end game) |
+| Role             | Hex       | Usage                                           |
+| ---------------- | --------- | ----------------------------------------------- |
+| Background       | `#FFFFFF` | Main app background                             |
+| Surface          | `#F5F5F5` | Cards, input tiles, elevated areas              |
+| Border           | `#E0E0E0` | Dividers, grid lines, card borders              |
+| Text (primary)   | `#1A1A1A` | Headings, life totals, primary text             |
+| Text (secondary) | `#888888` | Labels, subtitles, secondary info               |
+| Action           | `#2A2A2A` | Primary buttons, CTAs — matte black             |
+| Accent (blue)    | `#4A6B8A` | Selections, active states, highlighted elements |
+| Accent (brown)   | `#8A7A5A` | Secondary highlights when needed                |
+| Accent (green)   | `#5A7A5A` | Positive feedback, success states               |
+| Danger           | `#8B4A4A` | Destructive actions (quit, end game)            |
 
 ### Player Square Colors
 
 Muted, matte tones. Distinct enough to tell apart but never loud.
 
-| Player | Hex |
-|--------|-----|
+| Player   | Hex       |
+| -------- | --------- |
 | Player 1 | `#6B3A3A` |
 | Player 2 | `#3A4A6B` |
 | Player 3 | `#3A5A3A` |
@@ -46,15 +59,15 @@ Player square text is always `#FFFFFF` (white) for contrast against these backgr
 
 ### Scale
 
-| Element | Size | Weight |
-|---------|------|--------|
-| App title | 48px | Bold |
-| Wizard step heading | 28px | Bold |
-| Life total (gameplay) | 64–96px (scales with square size) | Bold |
-| Player name (gameplay) | 14–18px | Medium |
-| Timer display | 48px | Bold, monospace |
-| Button text | 18px | Semi-bold |
-| Labels / secondary | 12–14px | Regular |
+| Element                | Size                              | Weight          |
+| ---------------------- | --------------------------------- | --------------- |
+| App title              | 48px                              | Bold            |
+| Wizard step heading    | 28px                              | Bold            |
+| Life total (gameplay)  | 64–96px (scales with square size) | Bold            |
+| Player name (gameplay) | 14–18px                           | Medium          |
+| Timer display          | 48px                              | Bold, monospace |
+| Button text            | 18px                              | Semi-bold       |
+| Labels / secondary     | 12–14px                           | Regular         |
 
 ## Layout Specifications
 
@@ -64,7 +77,7 @@ Player square text is always `#FFFFFF` (white) for contrast against these backgr
 - Content vertically centered
 - App title upper third
 - "New Game" and "Settings" buttons stacked below, 24px gap
-- Buttons: rounded corners, accent fill or outlined
+- Buttons: rounded corners, matte black fill (primary) or outlined (secondary)
 
 ### New Game Wizard
 
@@ -73,7 +86,7 @@ Player square text is always `#FFFFFF` (white) for contrast against these backgr
 - Back arrow top-left
 - Heading centered, upper third
 - Selection tiles centered in middle
-- Tiles: rounded rectangles, surface background, border on default, accent border on selected
+- Tiles: rounded rectangles, surface background, border on default, blue accent border on selected
 - Transition between steps: horizontal slide
 
 ### Gameplay Grid — No Timer Mode
@@ -139,7 +152,7 @@ Player square text is always `#FFFFFF` (white) for contrast against these backgr
 - Sidebars: ~15% width each, compact player life totals, tappable to expand
 - Center: ~70%, current player focus
 - Timer: monospaced `MM:SS`, fixed-width container
-- Pass Turn: prominent button, accent color
+- Pass Turn: prominent button, matte black
 - Pass Back / Pause: smaller text buttons
 
 ### Pause Overlay
@@ -175,6 +188,7 @@ Player square text is always `#FFFFFF` (white) for contrast against these backgr
 ## Screenshots Reference
 
 Mockups and reference screenshots are in `.claude/screenshots/`:
+
 - `home.png` — Home screen wireframe
 - `new_game_*.png` — Wizard step wireframes
 - `screen_orientations.png` — Player grid layouts for 1–6 players
